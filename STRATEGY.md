@@ -26,6 +26,13 @@ what knows whether an asset is held.
 ## Backtest (kit practice window, Dec 1-4 2026, 288 steps)
 - Final: **1.0524 BTC**, score: **1.0331 BTC**, worst drawdown: **1.83%**,
   9 filled trades, 0 rejected decisions (grade-local, process driver).
+- Verified with the kit CLI, not only the backtester:
+  `node cli/makefun.mjs grade-local --kit . --bot <repo> --driver process`
+  reports score_pbtc 1033118277092, final_pbtc 1052412412254,
+  drawdown_ppm 18333, trades 9, rejected 0, lines 864, compliant true,
+  ranked true, and the two determinism runs agree (l1 reproduced).
+  Per asset: ETH 1 trade, SOL 1 trade, RAY 7 trades (RAY whipsaws more,
+  which is why the 24-candle filter matters most for it).
 - Same bot on the time-reversed practice window (a simulated -8%
   downtrend): score **0.923 BTC**, drawdown 4.14% — vs 0.823 for
   buy-and-hold. On a detrended (flat) window: score 0.993.
